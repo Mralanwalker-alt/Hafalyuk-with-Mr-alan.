@@ -1,0 +1,354 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HafalYuk - PJOK</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#f4f6fb;color:#202536;
+ font-family:Arial,sans-serif;
+}
+header{
+ background:#6255df;color:white;padding:25px 20px;
+ border-radius:0 0 25px 25px;
+}
+header h1{margin:0;font-size:27px}
+header p{margin-bottom:0;color:#e4e1ff}
+.container{padding:17px;max-width:650px;margin:auto}
+.card{
+ background:white;padding:17px;border-radius:16px;
+ margin-bottom:14px;box-shadow:0 3px 12px #0000000c;
+}
+nav{display:flex;gap:8px;overflow:auto;margin-bottom:16px}
+nav button{
+ border:0;padding:11px 15px;border-radius:12px;
+ background:white;color:#555;white-space:nowrap;
+}
+nav button.active{background:#6255df;color:white}
+button{cursor:pointer}
+.mainbtn{
+ background:#6255df;color:white;border:0;
+ padding:12px 17px;border-radius:10px;
+ font-weight:bold;
+}
+.option{
+ display:block;width:100%;text-align:left;
+ background:#f2f3f9;border:2px solid transparent;
+ padding:13px;margin:9px 0;border-radius:11px;
+ color:#25283a;
+}
+.option.selected{border-color:#6255df;background:#eeecff}
+.option.correct{background:#d8f8e2;border-color:#31a65b}
+.option.wrong{background:#ffe1e1;border-color:#e34c4c}
+.small{color:#777;font-size:13px}
+.hidden{display:none}
+.progress{
+ background:#eee;border-radius:20px;height:10px;overflow:hidden
+}
+.progress div{height:100%;background:#6255df;width:0}
+input,textarea{
+ width:100%;padding:12px;border:1px solid #ddd;
+ border-radius:10px;margin:7px 0;font-size:15px
+}
+h2{font-size:20px}
+h3{font-size:17px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>📚 HafalYuk PJOK</h1>
+<p>Belajar dan latihan 30 soal PJOK</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h3>🎯 Target Belajar Harian</h3>
+<p id="targetText">Target: 10 soal</p>
+<div class="progress"><div id="progress"></div></div>
+<p class="small" id="progressText">0 / 10 soal selesai</p>
+</div>
+
+<nav>
+<button class="active" onclick="show('home',this)">Beranda</button>
+<button onclick="show('materi',this)">Materi</button>
+<button onclick="show('quiz',this)">Kuis</button>
+<button onclick="show('flash',this)">Flashcard</button>
+<button onclick="show('custom',this)">Materi Saya</button>
+</nav>
+
+<section id="home">
+<div class="card">
+<h2>Selamat belajar! 👋</h2>
+<p>Persiapkan ujian PJOK dengan mempelajari materi dan mengerjakan 30 soal latihan.</p>
+<button class="mainbtn" onclick="show('quiz',document.querySelectorAll('nav button')[2])">Mulai Kuis</button>
+</div>
+<div class="card">
+<h3>📖 Materi yang dipelajari</h3>
+<p>1. Kebugaran jasmani</p>
+<p>2. Permainan bola basket</p>
+<p>3. Permainan sepak bola</p>
+<p>4. Permainan bulu tangkis</p>
+<p>5. Atletik – Tolak peluru</p>
+</div>
+</section>
+
+<section id="materi" class="hidden">
+<div class="card">
+<h2>1. Kebugaran Jasmani</h2>
+<p>Kebugaran jasmani adalah kemampuan seseorang melakukan aktivitas sehari-hari tanpa mengalami kelelahan yang berlebihan.</p>
+<b>Manfaat:</b>
+<ul>
+<li>Meningkatkan daya tahan tubuh.</li>
+<li>Membantu aktivitas sehari-hari.</li>
+<li>Melatih dan meningkatkan kemampuan otot.</li>
+</ul>
+<b>Komponen dan contoh latihan:</b>
+<ul>
+<li>Kekuatan: kemampuan otot melakukan gerakan atau mengangkat beban.</li>
+<li>Push-up: melatih otot lengan dan dada.</li>
+<li>Sit-up: melatih otot perut.</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>2. Permainan Bola Basket</h2>
+<p>Permainan beregu yang bertujuan memasukkan bola ke keranjang lawan untuk memperoleh angka.</p>
+<ul>
+<li>Dribbling: menggiring bola dengan memantulkannya ke lantai.</li>
+<li>Passing: mengoper bola kepada teman satu tim.</li>
+<li>Chest pass: operan dari depan dada.</li>
+<li>Bounce pass: operan dengan memantulkan bola ke lantai.</li>
+<li>Shooting: menembakkan bola ke arah ring.</li>
+<li>Pivot: gerakan memutar badan dengan satu kaki sebagai poros.</li>
+<li>Lay-up shoot: tembakan ke ring dengan langkah mendekati keranjang.</li>
+<li>Rebound: mengambil bola yang gagal masuk ke ring.</li>
+</ul>
+<p>Induk organisasi internasional: <b>FIBA</b>.</p>
+</div>
+
+<div class="card">
+<h2>3. Permainan Sepak Bola</h2>
+<p>Permainan beregu yang bertujuan memasukkan bola ke gawang lawan dan mencegah lawan mencetak gol.</p>
+<ul>
+<li>Penjaga gawang: menjaga gawang.</li>
+<li>Lemparan ke dalam: melanjutkan permainan saat bola keluar melewati garis samping.</li>
+<li>Lama pertandingan normal: 2 × 45 menit.</li>
+<li>Tendangan sudut: tendangan dari daerah sudut lapangan.</li>
+</ul>
+<p>Organisasi:</p>
+<ul>
+<li>FIFA: organisasi sepak bola dunia.</li>
+<li>PSSI: organisasi sepak bola Indonesia.</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>4. Permainan Bulu Tangkis</h2>
+<p>Olahraga menggunakan raket untuk memukul kok melewati net agar jatuh di area permainan lawan.</p>
+<ul>
+<li>Lob: pukulan yang menerbangkan kok tinggi ke belakang lapangan lawan.</li>
+<li>Smash: pukulan keras dan menukik.</li>
+<li>Dropshot: pukulan pelan agar kok jatuh dekat net.</li>
+<li>Grip: teknik atau cara memegang raket.</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>5. Atletik – Tolak Peluru</h2>
+<p>Tolak peluru adalah cabang olahraga atletik dengan gerakan utama menolak peluru sejauh mungkin menggunakan satu tangan, bukan melemparkannya.</p>
+<ul>
+<li>Peluru diletakkan dekat leher atau bahu sebelum ditolakkan.</li>
+<li>Kaki, pinggang, dan lengan berperan menghasilkan tenaga.</li>
+<li>Gerakan kaki dan pinggang membantu memberikan dorongan.</li>
+<li>Tolakan tidak sah apabila atlet keluar dari lingkaran dengan cara yang tidak sesuai aturan.</li>
+<li>Hasil diukur dari bekas jatuh peluru paling dekat dengan lingkaran, sepanjang garis menuju pusat lingkaran.</li>
+</ul>
+</div>
+</section>
+
+<section id="quiz" class="hidden">
+<div class="card">
+<div id="quizArea">
+<h2>📝 Kuis PJOK</h2>
+<p>30 soal pilihan ganda. Pilih jawaban yang paling tepat.</p>
+<button class="mainbtn" onclick="startQuiz()">Mulai 30 Soal</button>
+</div>
+</div>
+</section>
+
+<section id="flash" class="hidden">
+<div class="card">
+<h2>🃏 Flashcard PJOK</h2>
+<p class="small">Tekan tombol untuk melihat pengertian.</p>
+<h2 id="flashTerm">Kekuatan</h2>
+<p id="flashAnswer" class="hidden"></p>
+<button class="mainbtn" onclick="flip()">Lihat Jawaban</button>
+<button class="mainbtn" onclick="nextFlash()">Berikutnya</button>
+</div>
+</section>
+
+<section id="custom" class="hidden">
+<div class="card">
+<h2>➕ Materi Saya</h2>
+<input id="customTitle" placeholder="Judul materi">
+<textarea id="customContent" placeholder="Tulis materi hafalan..."></textarea>
+<button class="mainbtn" onclick="saveCustom()">Simpan Materi</button>
+</div>
+<div id="customList"></div>
+</section>
+
+</div>
+
+<script>
+const questions=[
+["Apa pengertian kebugaran jasmani?",["Kemampuan melakukan aktivitas tanpa kelelahan berlebihan","Kemampuan tidur lama","Kemampuan berlari saja","Kemampuan mengangkat benda berat"],0],
+["Salah satu manfaat latihan kebugaran jasmani adalah...",["Membuat cepat lelah","Meningkatkan daya tahan tubuh","Mengurangi kekuatan otot","Membuat tubuh tidak aktif"],1],
+["Apa pengertian kekuatan?",["Kemampuan menghafal","Kemampuan otot melakukan gerakan atau mengangkat beban","Kemampuan melihat","Kemampuan berlari cepat"],1],
+["Latihan untuk melatih otot lengan dan dada adalah...",["Sit-up","Push-up","Lari","Lompat"],1],
+["Sit-up berguna untuk melatih otot...",["Perut","Kaki","Leher","Punggung tangan"],0],
+["Apa tujuan permainan bola basket?",["Memasukkan bola ke gawang","Memasukkan bola ke keranjang lawan","Menjatuhkan kok","Menendang bola"],1],
+["Apa arti dribbling dalam bola basket?",["Menembak bola","Mengoper bola","Menggiring bola dengan memantulkannya","Memutar badan"],2],
+["Passing adalah teknik...",["Mengoper bola kepada teman satu tim","Menangkap kok","Menendang bola","Menolak peluru"],0],
+["Chest pass merupakan operan dari...",["Atas kepala","Depan dada","Bawah kaki","Belakang badan"],1],
+["Bounce pass dilakukan dengan cara...",["Melempar ke atas","Memantulkan bola ke lantai","Menendang bola","Menggiring bola"],1],
+["Apa arti shooting dalam basket?",["Tembakan bola ke arah ring","Gerakan memutar","Mengambil bola gagal","Mengoper bola"],0],
+["Pivot adalah gerakan...",["Berlari cepat","Memutar badan dengan satu kaki sebagai poros","Melompat tinggi","Menendang bola"],1],
+["Lay-up shoot merupakan tembakan yang dilakukan dengan...",["Langkah mendekati keranjang","Duduk di lantai","Membelakangi ring","Memantulkan kok"],0],
+["Apa arti rebound?",["Mengambil bola yang gagal masuk ke ring","Mengoper bola","Menggiring bola","Menjaga pemain"],0],
+["Induk organisasi bola basket internasional adalah...",["FIFA","PSSI","FIBA","PBSI"],2],
+["Apa tujuan permainan sepak bola?",["Memasukkan bola ke gawang lawan","Memasukkan bola ke keranjang","Memukul kok","Menolak peluru"],0],
+["Pemain yang bertugas menjaga gawang disebut...",["Penyerang","Penjaga gawang","Gelandang","Wasit"],1],
+["Lemparan ke dalam dilakukan ketika bola keluar melewati...",["Garis gawang","Garis samping","Titik tengah","Lingkaran tengah"],1],
+["Lama pertandingan sepak bola normal adalah...",["2 × 20 menit","2 × 30 menit","2 × 45 menit","4 × 15 menit"],2],
+["Tendangan sudut disebut juga...",["Penalty","Corner kick","Free kick","Throw in"],1],
+["Induk organisasi sepak bola dunia adalah...",["FIFA","PSSI","FIBA","PBSI"],0],
+["Induk organisasi sepak bola Indonesia adalah...",["FIFA","PSSI","FIBA","PBSI"],1],
+["Alat yang digunakan dalam permainan bulu tangkis adalah...",["Tongkat","Raket","Bola basket","Peluru"],1],
+["Apa pengertian lob dalam bulu tangkis?",["Pukulan keras menukik","Pukulan tinggi ke belakang lapangan lawan","Pukulan pelan dekat net","Pukulan ke bawah"],1],
+["Smash adalah pukulan yang...",["Pelan dan tinggi","Keras dan menukik","Mendatar pelan","Tidak melewati net"],1],
+["Dropshot merupakan pukulan...",["Keras dan jauh","Pelan agar kok jatuh dekat net","Tinggi ke belakang","Ke luar lapangan"],1],
+["Grip dalam bulu tangkis adalah...",["Cara memegang raket","Cara melompat","Cara memukul bola basket","Cara berlari"],0],
+["Apa gerakan utama dalam tolak peluru?",["Melempar peluru","Menendang peluru","Menolak peluru sejauh mungkin","Memukul peluru"],2],
+["Sebelum ditolakkan, peluru diletakkan dekat...",["Lutut","Leher atau bahu","Telapak kaki","Pinggang"],1],
+["Hasil tolakan peluru diukur dari...",["Titik awal berdiri","Bekas jatuh peluru paling dekat dengan lingkaran","Tinggi badan atlet","Jarak lari atlet"],1]
+];
+
+let current=0,score=0,answered=false,order=[];
+let target=Number(localStorage.target||10);
+let done=Number(localStorage.done||0);
+
+function show(id,btn){
+document.querySelectorAll('section').forEach(s=>s.classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+if(btn)btn.classList.add('active');
+}
+function updateProgress(){
+document.getElementById('targetText').innerText='Target: '+target+' soal';
+document.getElementById('progressText').innerText=Math.min(done,target)+' / '+target+' soal selesai';
+document.getElementById('progress').style.width=Math.min(100,done/target*100)+'%';
+}
+function startQuiz(){
+current=0;score=0;answered=false;
+order=questions.map((_,i)=>i);
+renderQuestion();
+}
+function renderQuestion(){
+answered=false;
+let q=questions[order[current]];
+let html=`<p class="small">Soal ${current+1} dari 30</p>
+<div class="progress"><div style="width:${(current+1)/30*100}%"></div></div>
+<h3>${q[0]}</h3>`;
+q[1].forEach((a,i)=>{
+html+=`<button class="option" onclick="answer(${i})">${String.fromCharCode(65+i)}. ${a}</button>`;
+});
+html+=`<div id="feedback"></div>`;
+document.getElementById('quizArea').innerHTML=html;
+}
+function answer(i){
+if(answered)return;
+answered=true;
+let q=questions[order[current]];
+let buttons=document.querySelectorAll('.option');
+buttons[q[2]].classList.add('correct');
+if(i===q[2]){
+score++;
+done++;
+localStorage.done=done;
+}else{
+buttons[i].classList.add('wrong');
+}
+document.getElementById('feedback').innerHTML=
+`<p><b>${i===q[2]?'✅ Benar!':'❌ Belum tepat.'}</b></p>
+<p>Jawaban: ${q[1][q[2]]}</p>
+<button class="mainbtn" onclick="nextQuestion()">${current===29?'Lihat Hasil':'Soal Berikutnya'}</button>`;
+updateProgress();
+}
+function nextQuestion(){
+current++;
+if(current<30){renderQuestion();return;}
+document.getElementById('quizArea').innerHTML=`
+<h2>🎉 Kuis Selesai!</h2>
+<h1>${score}/30</h1>
+<p>Nilai kamu: ${Math.round(score/30*100)}</p>
+<p>${score>=25?'Hebat sekali!':score>=15?'Bagus! Terus belajar!':'Ayo belajar lagi, kamu pasti bisa!'}</p>
+<button class="mainbtn" onclick="startQuiz()">Ulangi Kuis</button>`;
+}
+const flashcards=[
+["Kekuatan","Kemampuan otot melakukan gerakan atau mengangkat beban."],
+["Dribbling","Menggiring bola dengan memantulkannya ke lantai."],
+["Passing","Mengoper bola kepada teman satu tim."],
+["Chest pass","Operan dari depan dada."],
+["Bounce pass","Operan dengan memantulkan bola ke lantai."],
+["Shooting","Tembakan bola ke arah ring."],
+["Pivot","Gerakan berputar dengan satu kaki sebagai poros."],
+["Lay-up shoot","Tembakan ke ring dengan langkah mendekati keranjang."],
+["Rebound","Mengambil bola yang gagal masuk ke ring."],
+["Corner kick","Tendangan sudut dalam sepak bola."],
+["Lob","Pukulan kok tinggi ke belakang lapangan lawan."],
+["Smash","Pukulan keras dan menukik."],
+["Dropshot","Pukulan pelan agar kok jatuh dekat net."],
+["Grip","Cara memegang raket."],
+["Tolak peluru","Gerakan menolak peluru sejauh mungkin."]
+];
+let fi=0;
+function flip(){
+document.getElementById('flashAnswer').innerText=flashcards[fi][1];
+document.getElementById('flashAnswer').classList.toggle('hidden');
+}
+function nextFlash(){
+fi=(fi+1)%flashcards.length;
+document.getElementById('flashTerm').innerText=flashcards[fi][0];
+document.getElementById('flashAnswer').innerText='';
+document.getElementById('flashAnswer').classList.add('hidden');
+}
+function saveCustom(){
+let title=document.getElementById('customTitle').value.trim();
+let content=document.getElementById('customContent').value.trim();
+if(!title||!content){alert('Isi judul dan materi dulu!');return;}
+let list=JSON.parse(localStorage.custom||'[]');
+list.push({title,content});
+localStorage.custom=JSON.stringify(list);
+document.getElementById('customTitle').value='';
+document.getElementById('customContent').value='';
+renderCustom();
+}
+function renderCustom(){
+let list=JSON.parse(localStorage.custom||'[]');
+document.getElementById('customList').innerHTML=list.map(x=>
+`<div class="card"><h3>${escapeHTML(x.title)}</h3><p>${escapeHTML(x.content)}</p></div>`
+).join('');
+}
+function escapeHTML(s){
+return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+updateProgress();
+renderCustom();
+</script>
+</body>
+</html>
